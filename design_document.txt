@@ -63,3 +63,13 @@ BFS is used in both shortestPath and reachability functions. Reachability lists 
 - A leaf department is a department with no children. 
 - Tree height is measured by the number of edges on the longest path from the root to a leaf, so a root-only tree has a height of 0.
 - If the tree is empty, the total number of departments and leaves are 0 and the tree height is displayed as N/A.
+
+4.1 Main Classes
+- Facility - Represents an individual campus facility and stores its associated facility information.
+- FacilityManager - Manages the collection of facilities and provides facility-related operations such as searching and category reporting.
+- HashTable - Stores facility IDs as keys and their FacilityManager indices as values for efficient facility lookup.
+- Node - Represents an individual building in the campus graph and stores its connections to neighboring buildings.
+- Graph - Manages campus buildings and their connections and provides graph operations including reachability, shortest paths, and connectivity reporting.
+- DepartmentNode - Represents an individual department in the department hierarchy and stores its parent and child relationships.
+- DepartmentTree - Manages the department hierarchy and provides searching, modification, traversal, and statistics operations.
+- RuleHelper - Provides helper functionality used by the program.

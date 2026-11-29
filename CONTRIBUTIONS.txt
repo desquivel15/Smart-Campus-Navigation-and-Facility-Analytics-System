@@ -42,4 +42,10 @@ Final:
 Reflection:
 I built the department tree portion of the project and added postorder traversal, level-order traversal, and department statistics for the final version. I reviewed tree functions and tested them with sample, root-only, and empty trees to make sure they handled different cases correctly. One bug I fixed during integration was a duplicate trim() function in DepartmentTree.cpp and RuleHelper.cpp that caused a linker error when the project was compiled together. I fixed it by removing the duplicate tree implementation and using the shared RuleHelper function instead.
 
-- https://github.com/desquivel15/Smart-Campus-Navigation-and-Facility-Analytics-System/tree/mai
+Code Review:
+- Team members reviewed the integrated project before final submission.
+- Each module was checked for compatibility with the final menu and shared helper functions.
+- The team reviewed compilation issues, integration between modules, and required test cases.
+- Issues found during review and testing were corrected before final submission.
+
+- https://github.com/desquivel15/Smart-Campus-Navigation-and-Facility-Analytics-System.git

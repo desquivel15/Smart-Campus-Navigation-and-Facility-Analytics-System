@@ -471,3 +471,9 @@ Highest degree (2): Library, Gym, Science Building, Engineering Building
 Isolated buildings: None
 Connected components: 1
 Result: PASS
+
+Test 60: Repeated operations after an error
+Input: ./campus, enter "abc" at the menu, then menu 1, then menu 5
+Expected: The invalid input displays an error and returns to the menu. Valid operations can still be performed afterward without restarting the program.
+Actual: Program displayed "ERROR - Invalid Menu Input", returned to the menu, then successfully displayed all facilities with menu 1 and the campus graph with menu 5.
+Result: PASS
