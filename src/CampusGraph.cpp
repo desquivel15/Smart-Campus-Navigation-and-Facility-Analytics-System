@@ -107,17 +107,17 @@ void Graph::display(bool option){
 void Graph::shortestPath(string start, string goal){
     //dijkstras shortest path algorithm
     //used zybooks as a reference for this
-    if(start==goal){
+    if(toUpper(trim(start))==toUpper(trim(goal))){
         cout<<start<<" to "<<goal<<" (origin same as destination, 0 connections)."<<endl; return;
     }
     queue<pair<shortestPathVertex, Node*>> unvisQ;//dist,prev,curr
     Node* startN = NULL;
     bool goalexists = false;
     for(int i = 0; i < buildings.size(); i++){
-        if(buildings[i]->getBuildingName()==start){
+        if(toUpper(buildings[i]->getBuildingName())==toUpper(trim(start))){
             startN = buildings[i];
         }
-        if(buildings[i]->getBuildingName()==goal){
+        if(toUpper(buildings[i]->getBuildingName())==toUpper(trim(goal))){
             goalexists = true;
         }
     }
@@ -156,7 +156,7 @@ void Graph::shortestPath(string start, string goal){
         Node* currNode = vectorized[minIndex].second;
         int currDist = vectorized[minIndex].first.distance;
         
-        if(currNode->getBuildingName()==goal) break;
+        if(toUpper(currNode->getBuildingName())==toUpper(trim(goal))) break;
         
         for(int i = 0; i < currNode->edges.size(); i++){
             Node* adjNode = currNode->edges[i];
@@ -176,7 +176,7 @@ void Graph::shortestPath(string start, string goal){
     } //vectorized = dist, prev, cur
     pair<shortestPathVertex,Node*> tempend = {{0,NULL},NULL};
     for(int i = 0; i < vectorized.size(); i++){
-        if(vectorized[i].second->getBuildingName()==goal){
+        if(toUpper(vectorized[i].second->getBuildingName())==toUpper(trim(goal))){
             tempend.first = vectorized[i].first;
             tempend.second = vectorized[i].second;
         }
