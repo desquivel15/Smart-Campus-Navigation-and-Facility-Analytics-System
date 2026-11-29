@@ -34,6 +34,8 @@ void DepartmentTree::deleteTree(DepartmentNode* node) {
 	for (DepartmentNode* child : node->children) {
 		deleteTree(child);
 	}
+
+	delete node;
 }
 
 // private recursive search
