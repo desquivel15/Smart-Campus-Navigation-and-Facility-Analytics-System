@@ -255,7 +255,7 @@ void Graph::reachability(string start, bool option, bool print){ //prompt for st
         cout<<"Reachable: "<<visited.size()<<" out of "<<buildings.size()<<endl; return;
     }
     int connectedSum = 1;
-    if(visited.size()!=buildings.size()){//not less than cus no way its vis bigger than buil
+    while(visited.size()!=buildings.size()){//not less than cus no way its vis bigger than buil
         //visited is connected part one
         vector<Node*> notMain;
         for(int i = 0; i < buildings.size(); i++){//inefficient
@@ -291,10 +291,8 @@ void Graph::reachability(string start, bool option, bool print){ //prompt for st
             }
         }
         connectedSum++;
-        cout<<connectedSum;
-    } else {
-        cout << connectedSum; //whole graph is connected
-    }
+    } 
+    cout << connectedSum; //print number of components
 }
 
 void Graph::connectivityReport(){
@@ -344,6 +342,11 @@ void Graph::connectivityReport(){
         cout<<"\b\b"<<endl;
     }
     cout<<"Connected components: ";
+    if(buildings.size()==0) {
+        cout << 0;
+    }
+    else {
     reachability(buildings[0]->getBuildingName(), 1, 0);
+    }
     cout<<endl;
 }
