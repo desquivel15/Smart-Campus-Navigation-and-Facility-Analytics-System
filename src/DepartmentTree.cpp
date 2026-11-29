@@ -26,6 +26,16 @@ DepartmentTree::~DepartmentTree() {
 	deleteTree(root);
 }
 
+void DepartmentTree::deleteTree(DepartmentNode* node) {
+	if (node == nullptr) {
+		return;
+	}
+
+	for (DepartmentNode* child : node->children) {
+		deleteTree(child);
+	}
+}
+
 // private recursive search
 DepartmentNode* DepartmentTree::search(DepartmentNode* node, string name) {
 	if (node == nullptr) {
