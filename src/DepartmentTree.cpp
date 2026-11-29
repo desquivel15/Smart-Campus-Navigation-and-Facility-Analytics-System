@@ -22,6 +22,10 @@ DepartmentTree::DepartmentTree() {
 	root = nullptr;
 }
 
+DepartmentTree::~DepartmentTree() {
+	deleteTree(root);
+}
+
 // private recursive search
 DepartmentNode* DepartmentTree::search(DepartmentNode* node, string name) {
 	if (node == nullptr) {

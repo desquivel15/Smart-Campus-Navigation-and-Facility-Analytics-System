@@ -27,9 +27,11 @@ class DepartmentTree {
 		void preorder(DepartmentNode* node);
 		void postorder(DepartmentNode* node);
 		void displayHierarchy(DepartmentNode* node);
+		void deleteTree(DepartmentNode* node);
 
 	public:
 		DepartmentTree();
+		~DepartmentTree();
 		
 		bool addDepartment(string departmentName, string parentName);
 
