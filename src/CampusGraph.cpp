@@ -325,7 +325,10 @@ void Graph::connectivityReport(){
     cout<<"Highest degree ("<<maxDegree<<"): ";
     for(int i=0; i < maxDegreeNodes.size(); i++){
         cout<<maxDegreeNodes[i]->getBuildingName();
-        
+
+        if (i != maxDegreeNodes.size() - 1) {
+            cout << ", ";
+        }
     }
     cout<<endl;
     cout<<"Isolated buildings: ";
