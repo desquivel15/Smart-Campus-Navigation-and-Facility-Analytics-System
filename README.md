@@ -50,7 +50,7 @@ data/
 - departments.txt
 
 README.txt
-- Project purpose, build/run instructions, and directory layout.
+- Project purpose, build/run instructions, directory layout, module overview, hash table implementation, and graph representation.
 
 CONTRIBUTIONS.txt
 - Team member contributions and responsibilities.
@@ -63,3 +63,21 @@ test_results.txt
 
 .gitignore 
 - Specifies files that are excluded from the Git repository
+
+
+# Module Overview 
+- **Facility / Facility Manager** - Represents campus facilities and manages facility data, including searching and category-based operations.
+- **HashTable** - Stores facilities for efficient lookup using a hash table.
+- **CampusGraph** - Represents campus buildings and their connections and supports graph operations such as BFS, reachability, shortest paths, and connectivity reporting.
+- **DepartmentTree** - Represents the department hierarchy and supports tree operations, traversals, modifications, and statistics.
+- **RuleHelper** - Provides helper functionality used for project operations and input processing.
+- **main.cpp** - Loads project data and provides the final menu that integrates all project modules.
+
+# Hash Function
+The HashTable module uses a string-based hash function. It processes each character of the key by multiplying the current hash value by 27 and adding the character value. The resulting hash code is then taken modulo the hash table size to determine the bucket index.
+
+# Collision Strategy
+The hash table handles collisions using separate chaining. Each bucket stores a linked list of HashItem objects. When multiple keys map to the same bucket, additional items are added to that bucket's linked list.
+
+# Graph Representation
+The campus graph is represented using an adjacency list. The Graph class stores a vector of building nodes, and each Node stores a vector of pointers to its neighboring buildings. Buildings represent vertices and their connections represent edges. This structure is used for operations such as reachability, shortest paths, and connectivity reporting.
